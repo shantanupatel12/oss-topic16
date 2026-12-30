@@ -1,0 +1,75 @@
+{
+  "trace_id": "20261230T133702_task5_a4e4fc",
+  "task": "task5",
+  "mode": "rehearsal",
+  "status": "ok",
+  "events": [
+    {
+      "ts": 1798618022.15563,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618022.1579447,
+      "type": "model_response",
+      "message": "0.002s, 20 in / 10 out",
+      "latency_s": 0.0021608790000016143,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618022.1582167,
+      "type": "validation_ok",
+      "message": "valid Answer on step 1"
+    },
+    {
+      "ts": 1798618022.1582758,
+      "type": "route",
+      "message": "local accepted"
+    },
+    {
+      "ts": 1798618022.1583326,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618022.1600275,
+      "type": "model_response",
+      "message": "0.002s, 20 in / 10 out",
+      "latency_s": 0.0016560269999956745,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618022.1601403,
+      "type": "validation_ok",
+      "message": "valid Answer on step 1"
+    },
+    {
+      "ts": 1798618022.1601815,
+      "type": "fallback",
+      "message": "FALLBACK to hosted: low confidence 0.2"
+    },
+    {
+      "ts": 1798618022.1681798,
+      "type": "model_request",
+      "message": "hosted gpt-4o-mini attempt 1/3"
+    },
+    {
+      "ts": 1798618022.1698675,
+      "type": "model_response",
+      "message": "0.002s, 20 in / 10 out",
+      "latency_s": 0.001586426000017127,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 9e-06
+    },
+    {
+      "ts": 1798618022.1699736,
+      "type": "validation_ok",
+      "message": "valid Answer on step 1"
+    }
+  ]
+}

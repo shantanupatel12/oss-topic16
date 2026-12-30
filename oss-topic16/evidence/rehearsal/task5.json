@@ -1,0 +1,32 @@
+{
+  "task": "task5",
+  "mode": "rehearsal",
+  "passed": true,
+  "routes": [
+    {
+      "source": "local",
+      "answer": "tokyo",
+      "confidence": 0.9
+    },
+    {
+      "source": "hosted",
+      "fallback_reason": "low confidence 0.2",
+      "answer": "rehearsal answer",
+      "confidence": 0.2
+    }
+  ],
+  "log": [
+    "[task5] [rehearsal] model_request: local qwen2.5:7b-instruct attempt 1/3",
+    "[task5] [rehearsal] model_response: 0.002s, 20 in / 10 out",
+    "[task5] [rehearsal] validation_ok: valid Answer on step 1",
+    "[task5] [rehearsal] route: local accepted",
+    "[task5] [rehearsal] model_request: local qwen2.5:7b-instruct attempt 1/3",
+    "[task5] [rehearsal] model_response: 0.002s, 20 in / 10 out",
+    "[task5] [rehearsal] validation_ok: valid Answer on step 1",
+    "[task5] [rehearsal] fallback: FALLBACK to hosted: low confidence 0.2",
+    "[task5] [rehearsal] model_request: hosted gpt-4o-mini attempt 1/3",
+    "[task5] [rehearsal] model_response: 0.002s, 20 in / 10 out",
+    "[task5] [rehearsal] validation_ok: valid Answer on step 1"
+  ],
+  "trace_id": "20261230T133702_task5_a4e4fc"
+}

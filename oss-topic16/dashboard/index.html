@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Topic 16 dashboard</title>
+<style>body{font:15px system-ui,sans-serif;max-width:980px;margin:auto;padding:16px;background:#f5f6f8;color:#17212b}select,input,button{font:inherit;padding:7px 10px;margin:3px;border:1px solid #cbd3dd;border-radius:6px}button{background:#1d5fd1;color:#fff;cursor:pointer}input{width:min(100%,420px)}pre{background:#0f1720;color:#e4ecf5;padding:12px;border-radius:8px;overflow:auto;max-height:360px;white-space:pre-wrap}table{border-collapse:collapse;background:#fff;width:100%;font-size:13px}td,th{border:1px solid #d8dee6;padding:5px 7px;text-align:left}.scroll{overflow-x:auto}</style></head><body>
+<h1>Open-source models: Topic 16</h1>
+<select id="task" aria-label="Task"><option value="task1">1 Local serving</option><option value="task2">2 Constrained JSON</option><option value="task3">3 Tool shim</option><option value="task4">4 Benchmark</option><option value="task5">5 Fallback router</option><option value="stretch">Stretch agent</option><option value="guardrails">Guardrails</option></select>
+<select id="mode" aria-label="Mode"><option value="rehearsal">Rehearsal (scripted, not a model)</option><option value="live">Live models</option></select>
+<input id="text" placeholder="Optional input (tasks 1, 2, 3, 5, stretch)"><button id="go">Run</button><button id="tr">Show traces</button>
+<h3 id="status"></h3><div class="scroll" id="bench"></div><h3>Result</h3><pre id="out"></pre><h3>Log / traces</h3><pre id="log"></pre>
+<script>
+const $=i=>document.getElementById(i);
+$("go").onclick=async()=>{$("go").disabled=true;$("status").textContent="Running...";$("bench").textContent="";
+try{const r=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json","X-Dashboard":"1"},body:JSON.stringify({task:$("task").value,mode:$("mode").value,text:$("text").value})});
+const d=await r.json();if(!r.ok)throw new Error(JSON.stringify(d.detail));$("log").textContent=(d.log||[]).join("\n");delete d.log;
+$("status").textContent=d.passed?"PASS":"NOT PASSED";$("out").textContent=JSON.stringify(d,null,2);
+if(d.reports){const t=document.createElement("table"),cols=["target","model","quality","errors","p50_s","p95_s","tokens_per_s","cost_usd","skipped"];
+const h=t.insertRow();cols.forEach(c=>h.insertCell().textContent=c);d.reports.forEach(x=>{const row=t.insertRow();cols.forEach(c=>row.insertCell().textContent=x.summary[c]??"-")});$("bench").append(t)}}
+catch(e){$("status").textContent="Failed: "+e.message}finally{$("go").disabled=false}};
+$("tr").onclick=async()=>{$("log").textContent=JSON.stringify(await (await fetch("/api/traces")).json(),null,2)};
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "task": "task2",
+  "mode": "rehearsal",
+  "passed": true,
+  "answer": "paris",
+  "confidence": 0.9,
+  "log": [
+    "[task2] [rehearsal] model_request: local qwen2.5:7b-instruct attempt 1/3",
+    "[task2] [rehearsal] model_response: 0.002s, 20 in / 10 out",
+    "[task2] [rehearsal] validation_ok: valid Answer on step 1"
+  ],
+  "trace_id": "20261230T133700_task2_2dabb7"
+}

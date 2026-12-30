@@ -1,0 +1,174 @@
+{
+  "trace_id": "20261230T133703_guardrails_720d50",
+  "task": "guardrails",
+  "mode": "rehearsal",
+  "status": "ok",
+  "events": [
+    {
+      "ts": 1798618023.1944401,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/2"
+    },
+    {
+      "ts": 1798618023.3967345,
+      "type": "timeout",
+      "message": "TIMEOUT fired after 0.2s"
+    },
+    {
+      "ts": 1798618023.3971334,
+      "type": "retry",
+      "message": "RETRY 1 in 0.05s after TIMEOUT fired after 0.2s"
+    },
+    {
+      "ts": 1798618023.4521208,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 2/2"
+    },
+    {
+      "ts": 1798618023.6543195,
+      "type": "timeout",
+      "message": "TIMEOUT fired after 0.2s"
+    },
+    {
+      "ts": 1798618023.654596,
+      "type": "retry_exhausted",
+      "message": "RETRY CAP reached: TIMEOUT fired after 0.2s"
+    },
+    {
+      "ts": 1798618023.9638298,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618023.966156,
+      "type": "error",
+      "message": "HTTP 503"
+    },
+    {
+      "ts": 1798618023.9662905,
+      "type": "retry",
+      "message": "RETRY 1 in 0.06s after HTTP 503"
+    },
+    {
+      "ts": 1798618024.027174,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 2/3"
+    },
+    {
+      "ts": 1798618024.0305693,
+      "type": "error",
+      "message": "HTTP 429"
+    },
+    {
+      "ts": 1798618024.030779,
+      "type": "retry",
+      "message": "RETRY 2 in 0.11s after HTTP 429"
+    },
+    {
+      "ts": 1798618024.1395931,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 3/3"
+    },
+    {
+      "ts": 1798618024.1434634,
+      "type": "model_response",
+      "message": "0.004s, 20 in / 10 out",
+      "latency_s": 0.003593214999995098,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618024.6525784,
+      "type": "budget_rejected",
+      "message": "BUDGET REJECTED: about 67 tokens > limit 5; not sent"
+    },
+    {
+      "ts": 1798618025.1543074,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618025.157379,
+      "type": "model_response",
+      "message": "0.003s, 20 in / 10 out",
+      "latency_s": 0.002894625999999789,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618025.157794,
+      "type": "quarantine",
+      "message": "step 1: Expecting value: line 1 column 1 (char 0)",
+      "raw": "not json",
+      "file": "20261230T133703_guardrails_720d50_17.json"
+    },
+    {
+      "ts": 1798618025.1578484,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618025.1598368,
+      "type": "model_response",
+      "message": "0.002s, 20 in / 10 out",
+      "latency_s": 0.001946575999994593,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618025.1599767,
+      "type": "validation_ok",
+      "message": "valid Answer on step 2"
+    },
+    {
+      "ts": 1798618025.6689517,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618025.6713583,
+      "type": "model_response",
+      "message": "0.002s, 20 in / 10 out",
+      "latency_s": 0.0022327599999982795,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618025.6716368,
+      "type": "quarantine",
+      "message": "step 1: Expecting value: line 1 column 1 (char 0)",
+      "raw": "bad",
+      "file": "20261230T133703_guardrails_720d50_23.json"
+    },
+    {
+      "ts": 1798618025.6716838,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618025.6733336,
+      "type": "model_response",
+      "message": "0.002s, 20 in / 10 out",
+      "latency_s": 0.001613367000004473,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618025.6735554,
+      "type": "quarantine",
+      "message": "step 2: Expecting value: line 1 column 1 (char 0)",
+      "raw": "bad",
+      "file": "20261230T133703_guardrails_720d50_26.json"
+    },
+    {
+      "ts": 1798618025.673606,
+      "type": "step_limit",
+      "message": "STEP LIMIT reached: no valid JSON in 2 attempts"
+    }
+  ]
+}

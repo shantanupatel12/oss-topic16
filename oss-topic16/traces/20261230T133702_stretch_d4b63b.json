@@ -1,0 +1,56 @@
+{
+  "trace_id": "20261230T133702_stretch_d4b63b",
+  "task": "stretch",
+  "mode": "rehearsal",
+  "status": "ok",
+  "events": [
+    {
+      "ts": 1798618022.680127,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618022.6825292,
+      "type": "model_response",
+      "message": "0.002s, 20 in / 10 out",
+      "latency_s": 0.0021965169999873524,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618022.6826742,
+      "type": "validation_ok",
+      "message": "valid Step on step 1"
+    },
+    {
+      "ts": 1798618022.682765,
+      "type": "tool_call",
+      "message": "calculator({'expression': '37 * 12'}) -> {'result': 444}"
+    },
+    {
+      "ts": 1798618022.682831,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618022.6846874,
+      "type": "model_response",
+      "message": "0.002s, 20 in / 10 out",
+      "latency_s": 0.0018174180000016804,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    },
+    {
+      "ts": 1798618022.6848092,
+      "type": "validation_ok",
+      "message": "valid Step on step 1"
+    },
+    {
+      "ts": 1798618022.6848533,
+      "type": "agent_run",
+      "message": "without model: cannot solve this goal; with model: The result is 444"
+    }
+  ]
+}

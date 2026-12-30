@@ -1,0 +1,22 @@
+{
+  "trace_id": "20261230T133659_task1_5e5fa2",
+  "task": "task1",
+  "mode": "rehearsal",
+  "status": "ok",
+  "events": [
+    {
+      "ts": 1798618019.9856505,
+      "type": "model_request",
+      "message": "local qwen2.5:7b-instruct attempt 1/3"
+    },
+    {
+      "ts": 1798618020.0254736,
+      "type": "model_response",
+      "message": "0.040s, 20 in / 10 out",
+      "latency_s": 0.03963615300000356,
+      "tokens_in": 20,
+      "tokens_out": 10,
+      "cost_usd": 0.0
+    }
+  ]
+}

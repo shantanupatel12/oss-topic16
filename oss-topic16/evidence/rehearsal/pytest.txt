@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/v16/bin/python
+rootdir: /home/claude/oss-topic16
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.17.0
+collecting ... collected 18 items
+
+tests/test_dashboard.py::test_dashboard_runs_task PASSED                 [  5%]
+tests/test_dashboard.py::test_dashboard_rejects_bad_requests PASSED      [ 11%]
+tests/test_tasks.py::test_task1_success PASSED                           [ 16%]
+tests/test_tasks.py::test_task1_failure_server_down PASSED               [ 22%]
+tests/test_tasks.py::test_task2_success_without_response_format PASSED   [ 27%]
+tests/test_tasks.py::test_task2_failure_step_limit PASSED                [ 33%]
+tests/test_tasks.py::test_task3_success PASSED                           [ 38%]
+tests/test_tasks.py::test_task3_failure_tool_rejects_code PASSED         [ 44%]
+tests/test_tasks.py::test_task4_success PASSED                           [ 50%]
+tests/test_tasks.py::test_task4_failure_errors_are_counted PASSED        [ 55%]
+tests/test_tasks.py::test_task5_success_stays_local PASSED               [ 61%]
+tests/test_tasks.py::test_task5_failure_falls_back[script0-unsure?] PASSED [ 66%]
+tests/test_tasks.py::test_task5_failure_falls_back[script1-q] PASSED     [ 72%]
+tests/test_tasks.py::test_retry_recovers PASSED                          [ 77%]
+tests/test_tasks.py::test_budget PASSED                                  [ 83%]
+tests/test_tasks.py::test_all_guardrails_fire PASSED                     [ 88%]
+tests/test_tasks.py::test_stretch PASSED                                 [ 94%]
+tests/test_tasks.py::test_live_local SKIPPED (needs a running model ...) [100%]
+
+======================== 17 passed, 1 skipped in 10.26s ========================
