@@ -1,18 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Topic 16 dashboard</title>
-<style>body{font:15px system-ui,sans-serif;max-width:980px;margin:auto;padding:16px;background:#f5f6f8;color:#17212b}select,input,button{font:inherit;padding:7px 10px;margin:3px;border:1px solid #cbd3dd;border-radius:6px}button{background:#1d5fd1;color:#fff;cursor:pointer}input{width:min(100%,420px)}pre{background:#0f1720;color:#e4ecf5;padding:12px;border-radius:8px;overflow:auto;max-height:360px;white-space:pre-wrap}table{border-collapse:collapse;background:#fff;width:100%;font-size:13px}td,th{border:1px solid #d8dee6;padding:5px 7px;text-align:left}.scroll{overflow-x:auto}</style></head><body>
-<h1>Open-source models: Topic 16</h1>
-<select id="task" aria-label="Task"><option value="task1">1 Local serving</option><option value="task2">2 Constrained JSON</option><option value="task3">3 Tool shim</option><option value="task4">4 Benchmark</option><option value="task5">5 Fallback router</option><option value="stretch">Stretch agent</option><option value="guardrails">Guardrails</option></select>
-<select id="mode" aria-label="Mode"><option value="rehearsal">Rehearsal (scripted, not a model)</option><option value="live">Live models</option></select>
-<input id="text" placeholder="Optional input (tasks 1, 2, 3, 5, stretch)"><button id="go">Run</button><button id="tr">Show traces</button>
-<h3 id="status"></h3><div class="scroll" id="bench"></div><h3>Result</h3><pre id="out"></pre><h3>Log / traces</h3><pre id="log"></pre>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Source Model Lab | Topic 16</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#111b30;--panel2:#16233b;--line:#263653;--text:#edf3ff;--muted:#9aabc6;--blue:#76a7ff;--cyan:#6de1dc;--green:#7ce0ae;--red:#ff8997}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#203a67 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{max-width:1180px;margin:auto;padding:34px 24px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#6e9cff,#63dcd0);display:grid;place-items:center;color:#071326;font-weight:900;font-size:20px;box-shadow:0 8px 28px #4e8fff35}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--cyan);font-weight:750}.brand h1{font-size:17px;margin:1px 0 0}.badge{border:1px solid #355274;background:#122743;color:#b8d5ff;padding:7px 12px;border-radius:999px;font-size:12px;white-space:nowrap}
+.hero{padding:30px;border:1px solid #2b4162;border-radius:22px;background:linear-gradient(120deg,#172b4a,#122039 65%,#142b3d);box-shadow:0 20px 60px #0002;margin-bottom:20px}.hero h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-1px;margin:7px 0 10px}.hero p{max-width:700px;color:#b5c5dd;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{font-size:12px;color:#c8d7ec;border:1px solid #38516f;background:#ffffff08;border-radius:8px;padding:5px 9px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:18px}.card{background:linear-gradient(160deg,#14213a,#101a2d);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 12px 32px #0002}.card h3{margin:0 0 5px;font-size:16px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.field-label{display:block;color:#bdcbe0;font-size:12px;font-weight:700;margin:15px 0 7px}select,input{width:100%;background:#0b1426;color:var(--text);border:1px solid #304362;border-radius:10px;padding:12px 13px;font:inherit;outline:none}select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #76a7ff20}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:750;cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}.primary{background:linear-gradient(110deg,#78a8ff,#6dded8);color:#071426;box-shadow:0 7px 20px #6eaaff25}.secondary{background:#20324e;color:#dce8fb;border:1px solid #38516f}
+.info{display:flex;gap:12px;padding:13px;border-radius:12px;background:#0c1729;border:1px solid #263b59;margin-top:17px}.info-icon{color:var(--cyan);font-size:18px}.info p{margin:0;color:#aebed5;font-size:12px}.info strong{color:#e8f1ff}.side-stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mini{padding:13px;background:#0d1729;border:1px solid #263956;border-radius:12px}.mini strong{display:block;font-size:18px;color:var(--cyan)}.mini span{font-size:11px;color:var(--muted)}
+.output-card{margin-top:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.status{font-size:11px;letter-spacing:.6px;font-weight:800;padding:5px 10px;border-radius:99px;background:#24324a;color:#bdcbe0}.status.good{background:#123b32;color:var(--green)}.status.bad{background:#482431;color:var(--red)}pre{margin:12px 0 0;background:#080f1d;border:1px solid #253650;color:#d5e3f8;padding:17px;border-radius:12px;overflow:auto;max-height:390px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:650px;font-size:12px;background:#0b1425;border-radius:10px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid #24344d;text-align:left}th{color:#9eb4d2;text-transform:uppercase;letter-spacing:.5px;font-size:10px;background:#172640}td{color:#dce7f7}.footer{text-align:center;color:#7185a4;font-size:11px;margin-top:28px}
+@media(max-width:760px){.shell{padding:20px 14px 40px}.top{align-items:flex-start}.hero{padding:22px}.grid{grid-template-columns:1fr}.card{padding:18px}.badge{font-size:10px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="logo">OS</div><div><div class="eyebrow">Hands-on assessment · Topic 16</div><h1>Open Source Model Lab</h1></div></div><div class="badge">● Interactive workspace</div></header>
+<section class="hero"><div class="eyebrow">Local inference · Evaluation · Routing</div><h2>Explore open-weight models.<br>Measure what matters.</h2><p>A practical workspace to test local model serving, structured JSON, tool calling, benchmarking and hosted-model fallback.</p><div class="chips"><span class="chip">01 · Local serving</span><span class="chip">02 · JSON output</span><span class="chip">03 · Tool shim</span><span class="chip">04 · Benchmark</span><span class="chip">05 · Fallback router</span></div></section>
+<div class="grid">
+<section class="card"><h3>Run an experiment</h3><p class="sub">Choose an assessment task and execution mode.</p>
+<label class="field-label" for="task">Assessment task</label><select id="task" aria-label="Task"><option value="task1">01 · Local model serving</option><option value="task2">02 · Grammar-constrained JSON</option><option value="task3">03 · Prompt-based tool shim</option><option value="task4">04 · Model benchmark</option><option value="task5">05 · Fallback router</option><option value="stretch">Stretch · Agent loop</option><option value="guardrails">Guardrails overview</option></select>
+<label class="field-label" for="mode">Execution mode</label><select id="mode" aria-label="Mode"><option value="rehearsal">Rehearsal · Scripted demo</option><option value="live">Live models</option></select>
+<label class="field-label" for="text">Input prompt <span style="font-weight:400;color:#8194b1">(optional)</span></label><input id="text" placeholder="Enter a prompt for the selected task…">
+<div class="actions"><button class="primary" id="go">▶ &nbsp;Run experiment</button><button class="secondary" id="tr">View traces</button></div>
+<div class="info"><span class="info-icon">ⓘ</span><p><strong>Demo mode note</strong><br>Rehearsal uses scripted responses; it does not send requests to a real model. Live mode requires the relevant local or hosted model services.</p></div>
+</section>
+<aside class="card"><h3>Workspace overview</h3><p class="sub">What this lab is designed to demonstrate.</p><div class="side-stat"><div class="mini"><strong>05</strong><span>Core tasks</span></div><div class="mini"><strong>01</strong><span>Stretch task</span></div><div class="mini"><strong>JSON</strong><span>Structured output</span></div><div class="mini"><strong>LLM</strong><span>Model routing</span></div></div><div class="info"><span class="info-icon">↗</span><p><strong>Experiment flow</strong><br>Configure → Execute → Validate → Inspect the result and trace.</p></div></aside>
+</div>
+<section class="card output-card"><div class="section-head"><div><h3>Execution result</h3><p class="sub" style="margin:3px 0 0">The latest response and validation details appear here.</p></div><span id="status" class="status">READY</span></div><div class="scroll" id="bench"></div><pre id="out">Your experiment output will appear here.</pre></section>
+<section class="card output-card"><div class="section-head"><div><h3>Activity &amp; traces</h3><p class="sub" style="margin:3px 0 0">Execution logs and trace records.</p></div><span class="status">OBSERVABILITY</span></div><pre id="log">No activity yet. Run an experiment or select “View traces”.</pre></section>
+<footer class="footer">Open Source Model Lab · Topic 16 · Built for practical model experimentation</footer>
+</main>
 <script>
 const $=i=>document.getElementById(i);
-$("go").onclick=async()=>{$("go").disabled=true;$("status").textContent="Running...";$("bench").textContent="";
+$("go").onclick=async()=>{$("go").disabled=true;$("status").textContent="RUNNING";$("status").className="status";$("bench").textContent="";
 try{const r=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json","X-Dashboard":"1"},body:JSON.stringify({task:$("task").value,mode:$("mode").value,text:$("text").value})});
-const d=await r.json();if(!r.ok)throw new Error(JSON.stringify(d.detail));$("log").textContent=(d.log||[]).join("\n");delete d.log;
-$("status").textContent=d.passed?"PASS":"NOT PASSED";$("out").textContent=JSON.stringify(d,null,2);
+const d=await r.json();if(!r.ok)throw new Error(JSON.stringify(d.detail));$("log").textContent=(d.log||[]).join("\n")||"No log details returned.";delete d.log;
+$("status").textContent=d.passed?"PASS":"NOT PASSED";$("status").className="status "+(d.passed?"good":"bad");$("out").textContent=JSON.stringify(d,null,2);
 if(d.reports){const t=document.createElement("table"),cols=["target","model","quality","errors","p50_s","p95_s","tokens_per_s","cost_usd","skipped"];
-const h=t.insertRow();cols.forEach(c=>h.insertCell().textContent=c);d.reports.forEach(x=>{const row=t.insertRow();cols.forEach(c=>row.insertCell().textContent=x.summary[c]??"-")});$("bench").append(t)}}
-catch(e){$("status").textContent="Failed: "+e.message}finally{$("go").disabled=false}};
-$("tr").onclick=async()=>{$("log").textContent=JSON.stringify(await (await fetch("/api/traces")).json(),null,2)};
-</script></body></html>
+const h=t.insertRow();cols.forEach(c=>{const cell=document.createElement("th");cell.textContent=c;h.append(cell)});d.reports.forEach(x=>{const row=t.insertRow();cols.forEach(c=>row.insertCell().textContent=x.summary[c]??"-")});$("bench").append(t)}}
+catch(e){$("status").textContent="ERROR";$("status").className="status bad";$("out").textContent=e.message}
+finally{$("go").disabled=false}};
+$("tr").onclick=async()=>{try{const r=await fetch("/api/traces");if(!r.ok)throw new Error("Trace request failed ("+r.status+")");$("log").textContent=JSON.stringify(await r.json(),null,2)}catch(e){$("log").textContent=e.message}};
+</script>
+</body></html>
